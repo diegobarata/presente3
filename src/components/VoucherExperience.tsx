@@ -123,7 +123,7 @@ export default function VoucherExperience() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={AFTER_PHOTO}
-                alt="Foto surpresa com máscara facial e buquê de flores"
+                alt="Foto sorrindo no caiaque na lagoa"
                 className={`${styles.photoImg} ${
                   stage === "celebrate" ? styles.afterPhotoSettled : ""
                 }`}
@@ -140,7 +140,7 @@ export default function VoucherExperience() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={BEFORE_PHOTO}
-                  alt="Foto engraçada para limpar o rosto"
+                  alt="Foto com máscara branca no rosto segurando um pastel"
                   className={styles.photoImg}
                 />
               </div>
