@@ -123,7 +123,7 @@ export default function VoucherExperience() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={AFTER_PHOTO}
-                alt="Foto sorrindo no caiaque na lagoa"
+                alt="Selfie engraçada mostrando a língua após limpar o rosto"
                 className={`${styles.photoImg} ${
                   stage === "celebrate" ? styles.afterPhotoSettled : ""
                 }`}
