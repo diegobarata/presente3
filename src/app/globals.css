@@ -1,0 +1,99 @@
+:root {
+  /* Warm boutique skincare spa palette */
+  --bg-cream: #fbf7f2;
+  --bg-warm: #f4ece3;
+  --bg-card: #fffdf9;
+  --ink-primary: #2b211e;
+  --ink-secondary: #685751;
+  --ink-muted: #937f77;
+  --rose-accent: #c5655b;
+  --rose-accent-hover: #b1544a;
+  --rose-accent-deep: #8f3e36;
+  --rose-soft: #f2ddd8;
+  --gold-accent: #c59b5f;
+  --gold-soft: #efe3cf;
+  --water-light: #e4f6ff;
+  --water-mid: #7ec8e3;
+  --border-subtle: rgba(43, 33, 30, 0.1);
+  --border-gold: rgba(197, 155, 95, 0.35);
+  --shadow-soft: 0 20px 50px -20px rgba(43, 33, 30, 0.16);
+  --shadow-photo: 0 24px 60px -18px rgba(43, 33, 30, 0.28);
+  --radius-card: 28px;
+  --radius-photo: 24px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: 100%;
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      rgba(242, 221, 216, 0.65) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 86% 84%,
+      rgba(239, 227, 207, 0.72) 0%,
+      transparent 52%
+    ),
+    linear-gradient(180deg, #fcf9f5 0%, #f5ede4 100%);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Subtle paper grain overlay for tactile depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

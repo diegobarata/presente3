@@ -1,0 +1,535 @@
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 18px
+    max(24px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+/* ==================== STAGE 1: INTRO VOUCHER ==================== */
+.introCard {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 44px 30px 38px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #fffefb 0%, #faf3eb 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  animation: cardRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.introCard::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: calc(var(--radius-card) - 8px);
+  border: 1px solid var(--border-gold);
+  pointer-events: none;
+}
+
+.emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f7ebe0 0%, #f1dfd5 100%);
+  color: var(--rose-accent);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  margin-bottom: 12px;
+}
+
+.introTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.15rem, 8.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+
+.introSubtitle {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 28ch;
+  margin: 0 auto 28px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 28px;
+  width: 68%;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(197, 155, 95, 0.45),
+    transparent
+  );
+}
+
+.dividerDiamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold-accent);
+  opacity: 0.75;
+}
+
+.primaryButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 16px 28px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--rose-accent) 0%, #b04f45 100%);
+  color: #fffaf6;
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 14px 28px -10px rgba(176, 79, 69, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.primaryButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  animation: buttonShimmer 3.6s ease-in-out infinite;
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 32px -10px rgba(176, 79, 69, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.primaryButton:active {
+  transform: scale(0.975);
+}
+
+.primaryButton:focus-visible {
+  outline: 3px solid rgba(197, 101, 91, 0.45);
+  outline-offset: 4px;
+}
+
+/* ==================== STAGES 2, 3, 4: EXPERIENCE ==================== */
+.experienceWrap {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  animation: stageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.celebrateInteractive {
+  cursor: pointer;
+}
+
+.photoFrame {
+  position: relative;
+  width: min(92vw, 410px, calc(78dvh * 0.75));
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  background: #221917;
+  box-shadow:
+    var(--shadow-photo),
+    0 0 0 1px rgba(43, 33, 30, 0.08);
+  transition:
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s ease;
+  isolation: isolate;
+}
+
+.photoFrameReveal {
+  width: min(88vw, 376px, calc(66dvh * 0.75));
+  box-shadow:
+    0 22px 48px -18px rgba(43, 33, 30, 0.26),
+    0 0 0 6px #fffdf9,
+    0 0 0 7px rgba(197, 155, 95, 0.28);
+}
+
+.photoLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.afterLayer {
+  z-index: 1;
+}
+
+.afterPhotoSettled {
+  animation: photoSettle 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.beforeLayer {
+  z-index: 2;
+  will-change: clip-path;
+}
+
+/* ==================== STAGE 2 OVERLAY: LIMPE O ROSTO ==================== */
+.rinseOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 18px 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 17, 15, 0.42) 0%,
+    rgba(24, 17, 15, 0.04) 32%,
+    rgba(24, 17, 15, 0.08) 60%,
+    rgba(24, 17, 15, 0.66) 100%
+  );
+  transition: opacity 0.4s ease;
+}
+
+.rinseOverlayHidden {
+  opacity: 0;
+}
+
+.rinseTopPrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 6px;
+}
+
+.rinseHeading {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.15rem, 8.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-shadow:
+    0 2px 18px rgba(18, 12, 10, 0.62),
+    0 1px 3px rgba(18, 12, 10, 0.75);
+}
+
+.rinseBottomCue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.swipeHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(25, 19, 17, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fffaf5;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.swipeHintFaded {
+  opacity: 0.45;
+}
+
+.swipeIcon {
+  display: inline-flex;
+  align-items: center;
+  animation: swipeSideToSide 1.5s ease-in-out infinite;
+}
+
+.progressTrack {
+  width: 100%;
+  max-width: 240px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.26);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #a7e4ff 0%, #ffffff 65%, #e2f7ff 100%);
+  box-shadow: 0 0 12px rgba(173, 232, 255, 0.85);
+  transition: width 0.08s linear;
+}
+
+.washingBadge {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 15;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  color: #26596e;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px rgba(18, 56, 74, 0.22);
+  pointer-events: none;
+  animation: pulseSoft 0.8s ease-in-out infinite alternate;
+}
+
+/* ==================== STAGE 3 OVERLAY: PARABÉNS ==================== */
+.celebrateOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 16px 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 15, 13, 0.05) 0%,
+    rgba(24, 15, 13, 0.1) 42%,
+    rgba(24, 15, 13, 0.62) 100%
+  );
+  animation: overlayPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.celebrateCard {
+  width: 100%;
+  padding: 22px 20px 18px;
+  border-radius: 20px;
+  background: rgba(34, 21, 18, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(246, 216, 165, 0.44);
+  box-shadow:
+    0 18px 36px rgba(12, 6, 5, 0.38),
+    inset 0 1px 0 rgba(255, 245, 224, 0.18);
+  text-align: center;
+  color: #fffaf4;
+}
+
+.celebrateHeading {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 8vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.04;
+  color: #ffe2a8;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.celebrateMessage {
+  font-size: clamp(1.02rem, 4.1vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.tapHint {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 232, 198, 0.82);
+  animation: pulseSoft 1.6s ease-in-out infinite alternate;
+}
+
+/* ==================== STAGE 4: REVEAL BELOW PHOTO ==================== */
+.revealCaption {
+  width: min(88vw, 376px);
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fffefb 0%, #f9f1e8 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 14px 32px -18px rgba(43, 33, 30, 0.22);
+  text-align: center;
+  animation: captionReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.revealOrnament {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rose-accent);
+  margin-bottom: 6px;
+}
+
+.revealText {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.75rem, 7vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+}
+
+.replayButton {
+  margin-top: 2px;
+  background: transparent;
+  border: none;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(147, 127, 119, 0.4);
+  transition: color 0.2s ease;
+}
+
+.replayButton:hover {
+  color: var(--rose-accent);
+}
+
+/* ==================== KEYFRAMES ==================== */
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stageFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes buttonShimmer {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes swipeSideToSide {
+  0%,
+  100% {
+    transform: translateX(-7px);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+
+@keyframes overlayPop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes photoSettle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes captionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
